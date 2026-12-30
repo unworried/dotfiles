@@ -1,9 +1,9 @@
 -- lua/unworried/remap.lua
 -- set global leader to <space>
 vim.g.mapleader = " "
--- (normal)<leader>pv : open netrw
+-- (normal)<leader>pv : open the current file's directory
 vim.keymap.set("n", "<leader>pv", function()
-    vim.cmd.Explore(vim.fn.expand("%:p:h"))
+    vim.cmd.edit(vim.fn.fnameescape(vim.fn.expand("%:p:h")))
 end, { desc = "Open current file directory" })
 
 -- (visual)<shift>j : shift current line down once
