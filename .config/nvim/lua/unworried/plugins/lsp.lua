@@ -1,7 +1,8 @@
 -- lua/unworried/plugins/lsp.lua
 return {
   "neovim/nvim-lspconfig",
-  event = { "BufReadPre", "BufNewFile" },
+  -- Avoid E201: BufReadPre autocommands must not change the current buffer.
+  event = { "BufReadPost", "BufNewFile" },
   config = function()
     vim.diagnostic.config({
       update_in_insert = true,
@@ -66,9 +67,11 @@ return {
       },
     })
 
+    vim.lsp.enable('rust_analyzer')
     vim.lsp.enable('lua_ls')
     vim.lsp.enable('clangd')
     vim.lsp.enable('zls')
     vim.lsp.enable('bashls')
+    vim.lsp.enable('tsc')
   end,
 }
